@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>Animal Flashcards</title>
+
+        <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+        <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+        <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    </head>
+
+    <body>
+        <div id = "myapp"></div>
+        
+        <script type = "text/babel">
+            var pageTitle = "Animal Flashcards";
+            
+            var animals = [
+                {name: "Dog", sound: "woof"},
+                {name: "Lion", sound: "roar"},
+                {name: "Cat", sound: "meow"},
+                {name: "Cow", sound: "moo"}
+            ];
+
+            function PageTitle({myclass, title}) {
+                return <h1 id = "main">{title}</h1>;
+            }
+
+            function AnimalButton({name, sound}) {
+            function handleClick() {
+                alert(`The ${name} says ${sound}`);
+                }
+            return (
+                <button onClick={handleClick} style={{margin: "9px", padding: "9px 11px"}}>
+                {name}
+                </button>
+            );
+            }
+
+            var website = (
+            <div>
+                <PageTitle myclass="title" title={pageTitle} />
+                <div id="buttons">
+                {animals.map(a => (
+                    <AnimalButton key={a.name} name={a.name} sound={a.sound} />
+                ))}
+                </div>
+            </div>
+            );
+
+            var rootEl = document.getElementById("myapp");
+            ReactDOM.render(website, rootEl);
+
+        </script>
+    </body>
+
+</html>
